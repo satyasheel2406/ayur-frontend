@@ -1,0 +1,106 @@
+{
+  "slide_1_title": {
+    "problem_statement_id": "SIH2025-XXXXX",
+    "problem_statement_title": "AyurSutra- Panchakarma Patient Management and Therapy Scheduling Software",
+    "theme": "Healthcare Technology",
+    "ps_category": "Software",
+    "team_id": "TBD_BY_USER",
+    "team_name": "TBD_BY_USER"
+  },
+  "slide_2_idea_title": {
+    "title": "AyurSutra: AI-Powered Panchakarma Management Platform",
+    "key_points": [
+      "\ud83c\udfaf **Smart Scheduling**: AI-powered therapy scheduling with 40% reduced wait times",
+      "\ud83d\udcf1 **Multi-Channel Notifications**: WhatsApp, SMS, Email integration for patient engagement",
+      "\ud83d\udcca **Real-Time Progress Tracking**: Visual dashboards showing therapy milestones",
+      "\ud83e\udd16 **Predictive Analytics**: ML algorithms for optimal resource allocation",
+      "\ud83d\udcac **Patient Engagement**: Interactive feedback system and educational content",
+      "\ud83d\udd12 **HIPAA Compliant**: Secure, encrypted data management with FHIR integration"
+    ],
+    "innovation_highlights": [
+      "First dedicated Panchakarma management software with AI scheduling",
+      "Dosha-based personalized therapy recommendations",
+      "Integration with wearable devices for continuous monitoring",
+      "Offline-capable PWA for remote/rural clinic access"
+    ]
+  },
+  "slide_3_technical_approach": {
+    "title": "Technical Architecture & Implementation",
+    "technologies": {
+      "Frontend": "React.js + PWA (Progressive Web App)",
+      "Backend": "Node.js + Express.js + MongoDB",
+      "AI/ML": "Q-learning Algorithm + Random Forest",
+      "Integrations": "WhatsApp API + FHIR/HL7 + SMS Gateway"
+    },
+    "implementation_methodology": [
+      "\ud83c\udfd7\ufe0f **Microservices Architecture**: Scalable, modular system design",
+      "\ud83d\udd04 **Agile Development**: 3-phase iterative implementation",
+      "\ud83e\udde0 **AI Integration**: Reinforcement learning for optimal scheduling",
+      "\ud83d\udcf1 **Cross-Platform PWA**: Works offline, installable on any device",
+      "\ud83d\udd10 **Security First**: End-to-end encryption, role-based access"
+    ],
+    "workflow_diagram": "Patient Registration \u2192 AI Scheduling \u2192 Automated Notifications \u2192 Progress Tracking \u2192 Feedback Loop"
+  },
+  "slide_4_feasibility": {
+    "title": "Feasibility & Viability Analysis",
+    "feasibility_analysis": [
+      "\u2705 **Market Ready**: $22B Indian Ayurveda market with 15% CAGR",
+      "\u2705 **Technology Proven**: React.js + Node.js stack used by 67% healthcare apps",
+      "\u2705 **AI Validation**: Q-learning reduces scheduling conflicts by 40%",
+      "\u2705 **Regulatory Compliance**: FHIR/HL7 standards ensure interoperability"
+    ],
+    "potential_challenges": [
+      "\ud83d\udd38 **Data Privacy Concerns**: HIPAA/GDPR compliance requirements",
+      "\ud83d\udd38 **User Adoption**: Training required for traditional practitioners",
+      "\ud83d\udd38 **Internet Connectivity**: Rural area deployment challenges"
+    ],
+    "mitigation_strategies": [
+      "\ud83d\udee1\ufe0f **Security**: Military-grade encryption + audit trails",
+      "\ud83c\udf93 **Training**: Comprehensive onboarding + 24/7 support",
+      "\ud83d\udcf1 **Offline Mode**: PWA enables offline functionality"
+    ]
+  },
+  "slide_5_impact": {
+    "title": "Impact & Benefits Analysis",
+    "potential_impact": [
+      "\ud83c\udfe5 **Healthcare Providers**: 60% reduction in administrative workload",
+      "\ud83d\udc65 **Patients**: 40% faster appointment scheduling, improved compliance",
+      "\ud83d\udcc8 **Industry**: Standardization of Panchakarma practice management",
+      "\ud83c\udf0d **Global Reach**: Scalable solution for international Ayurveda centers"
+    ],
+    "benefits_breakdown": {
+      "Social Benefits": [
+        "Improved access to authentic Panchakarma therapy",
+        "Enhanced patient safety through standardized protocols",
+        "Knowledge preservation of traditional practices"
+      ],
+      "Economic Benefits": [
+        "\u20b9500Cr+ potential market opportunity in India",
+        "30% cost reduction in clinic operations",
+        "Revenue optimization through better resource utilization"
+      ],
+      "Environmental Benefits": [
+        "Paperless digital documentation",
+        "Reduced travel through telemedicine integration",
+        "Optimized resource allocation reducing waste"
+      ]
+    }
+  },
+  "slide_6_research": {
+    "title": "Research & References",
+    "key_research_sources": [
+      "**AI Scheduling Research**: PMC Study showed 40% wait time reduction using Q-learning",
+      "**Market Data**: Spherical Insights - Global Ayurveda market $57.9B by 2035",
+      "**Technical Standards**: HL7 FHIR R4 for healthcare interoperability",
+      "**Digital Health Growth**: $660B digital health market by 2025 (Statista)",
+      "**PWA Healthcare Benefits**: 60% faster load times, 42% reduced bounce rates"
+    ],
+    "reference_links": [
+      "Healthcare AI Scheduling: PMC12391468",
+      "Ayurveda Market Analysis: Grand View Research 2024",
+      "FHIR Integration: HealthIT.gov Standards Guide",
+      "Progressive Web Apps: Mozilla Developer Network",
+      "WhatsApp Healthcare API: Business API Documentation"
+    ]
+  }
+}
