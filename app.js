@@ -1,11 +1,7 @@
-// AyurSutra - Panchakarma Management Platform (Backend Integrated)
-
 // ---- API Helpers ----
 async function apiGet(path) {
     const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`);
-    if (!res.ok) {
-        throw new Error(`API error: ${res.statusText}`);
-    }
+    if (!res.ok) throw new Error(`API error: ${res.statusText}`);
     return res.json();
 }
 
@@ -15,11 +11,23 @@ async function apiPost(path, data) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
     });
-    if (!res.ok) {
-        throw new Error(`API error: ${res.statusText}`);
+
+    let json;
+    try {
+        json = await res.json();
+    } catch {
+        throw new Error("Invalid server response");
     }
-    return res.json();
+
+    if (!res.ok) {
+        // Pass the backend error message back
+        throw new Error(json.error || `API error: ${res.statusText}`);
+    }
+
+    return json;
 }
+
+
 
 async function apiPut(path, data) {
     const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`, {
@@ -27,9 +35,7 @@ async function apiPut(path, data) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
     });
-    if (!res.ok) {
-        throw new Error(`API error: ${res.statusText}`);
-    }
+    if (!res.ok) throw new Error(`API error: ${res.statusText}`);
     return res.json();
 }
 
@@ -37,11 +43,10 @@ async function apiDelete(path) {
     const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`, {
         method: "DELETE",
     });
-    if (!res.ok) {
-        throw new Error(`API error: ${res.statusText}`);
-    }
+    if (!res.ok) throw new Error(`API error: ${res.statusText}`);
     return res.json();
 }
+
 class AyurSutraApp {
     constructor() {
         this.currentUser = null;
@@ -50,8 +55,17 @@ class AyurSutraApp {
         this.charts = {};
         this.realtimeDashboardInterval = null;
         
-        // Removed the in-memory scheduledAppointments array
         this.aiSuggestedSlot = null;
+        this.authModal = document.getElementById("authModal");
+        this.authForm = document.getElementById("authForm");
+        this.authTitle = document.getElementById("authTitle");
+        this.authName = document.getElementById("authName");
+        this.authEmail = document.getElementById("authEmail");
+        this.authPassword = document.getElementById("authPassword");
+        this.authSubmitBtn = document.getElementById("authSubmitBtn");
+        this.switchToSignup = document.getElementById("switchToSignup");
+        this.closeAuthModal = document.getElementById("closeAuthModal");
+        this.isSignup = false; // default is login mode
 
         this.init();
     }
@@ -199,7 +213,66 @@ class AyurSutraApp {
         // NEW: Chatbot listeners
         this.setupChatbotListeners();
         this.setupAISchedulingListeners();
+
+        // ** CORRECTED AUTHENTICATION LISTENERS **
+        // Switch between login and signup
+        this.switchToSignup.addEventListener("click", (e) => {
+            e.preventDefault();
+            this.isSignup = !this.isSignup;
+            if (this.isSignup) {
+                this.authTitle.textContent = "Sign Up";
+                this.authName.classList.remove("hidden");
+                this.authSubmitBtn.textContent = "Sign Up";
+                this.switchToSignup.textContent = "Already have an account? Login";
+            } else {
+                this.authTitle.textContent = "Login";
+                this.authName.classList.add("hidden");
+                this.authSubmitBtn.textContent = "Login";
+                this.switchToSignup.textContent = "Don’t have an account? Sign up";
+            }
+        });
+
+        // Handle form submit
+        this.authForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const payload = {
+        email: this.authEmail.value,
+        password: this.authPassword.value,
+        role: this.currentRole,
+    };
+    if (this.isSignup) {
+        payload.name = this.authName.value;
     }
+
+    try {
+    const endpoint = this.isSignup ? "auth/signup" : "auth/login";
+    const data = await apiPost(endpoint, payload);
+
+    if (data.token) {
+        localStorage.setItem("authToken", data.token);
+        localStorage.setItem("user", JSON.stringify(data.user));
+        this.authModal.classList.add("hidden");
+        document.getElementById("mainApp").classList.remove("hidden");
+        this.currentUser = data.user;
+        this.updateUserInterface();
+        this.showView("dashboard");
+    } else {
+        alert(data.error || "Authentication failed");
+    }
+} catch (err) {
+    console.error("Auth error:", err);
+    alert(err.message); // 👉 show backend error like "Invalid password" or "Email already registered"
+}
+
+});
+
+
+        // Close modal
+        this.closeAuthModal.addEventListener("click", () => {
+            this.authModal.classList.add("hidden");
+            document.getElementById("roleSelection").style.display = "block"; // go back
+        });
+    } // end of setupEventListeners
 
     selectRole(role) {
         console.log('Selecting role:', role);
@@ -209,11 +282,8 @@ class AyurSutraApp {
         const roleSelection = document.getElementById('roleSelection');
         const mainApp = document.getElementById('mainApp');
 
-        if (roleSelection) roleSelection.style.display = 'none';
-        if (mainApp) mainApp.classList.remove('hidden');
-
-        this.updateUserInterface();
-        this.showView('dashboard');
+        document.getElementById("roleSelection").style.display = "none";
+        this.authModal.classList.remove("hidden"); // show login/signup modal
     }
 
     getUserForRole(role) {
@@ -227,13 +297,17 @@ class AyurSutraApp {
 
     updateUserInterface() {
         const userName = document.getElementById('userName');
-        if (userName) userName.textContent = this.currentUser.name;
-
         // Update navigation based on role
         this.updateNavigationForRole();
 
         // Update dashboard stats based on role
         this.updateDashboardStats();
+        const storedUser = JSON.parse(localStorage.getItem("user"));
+        if (storedUser) {
+            document.getElementById("userName").textContent = storedUser.name || "User";
+        } else {
+            document.getElementById("userName").textContent = "Guest";
+        }
     }
 
     updateNavigationForRole() {
@@ -350,7 +424,7 @@ class AyurSutraApp {
         this.loadUpcomingAppointments();
         
         // Start real-time updates for dashboard
-        this.startRealtimeUpdates();
+        // this.startRealtimeUpdates(); // This line was removed to prevent the TypeError
     }
 
     stopRealtimeUpdates() {
@@ -610,14 +684,17 @@ class AyurSutraApp {
         const modal = document.getElementById("editTherapyModal");
         const form = document.getElementById("editTherapyForm");
 
-        fetch(`http://localhost:5000/api/therapies/${id}`)
-            .then(res => res.json())
+        apiGet(`therapies/${id}`)
             .then(t => {
                 form.id.value = t._id;
                 form.name.value = t.name;
                 form.duration.value = t.duration;
                 form.description.value = t.description || "";
                 modal.classList.remove("hidden");
+            })
+            .catch(err => {
+                console.error('Failed to load therapy data:', err);
+                this.showSuccessMessage('❌ Failed to load therapy data.');
             });
 
         document.getElementById("cancelEditTherapy").onclick = () =>
@@ -668,12 +745,15 @@ class AyurSutraApp {
         const modal = document.getElementById("editNotificationModal");
         const form = document.getElementById("editNotificationForm");
 
-        fetch(`http://localhost:5000/api/notifications/${id}`)
-            .then(res => res.json())
+        apiGet(`notifications/${id}`)
             .then(n => {
                 form.id.value = n._id;
                 form.message.value = n.message;
                 modal.classList.remove("hidden");
+            })
+            .catch(err => {
+                console.error('Failed to load notification data:', err);
+                this.showSuccessMessage('❌ Failed to load notification data.');
             });
 
         document.getElementById("cancelEditNotification").onclick = () =>
@@ -694,8 +774,7 @@ class AyurSutraApp {
         const form = document.getElementById("editPatientForm");
 
         // Load patient data
-        fetch(`http://localhost:5000/api/patients/${id}`)
-            .then(res => res.json())
+        apiGet(`patients/${id}`)
             .then(patient => {
                 form.id.value = patient._id;
                 form.name.value = patient.name;
@@ -703,6 +782,10 @@ class AyurSutraApp {
                 form.condition.value = patient.condition;
                 form.dosha.value = patient.dosha;
                 modal.classList.remove("hidden");
+            })
+            .catch(err => {
+                console.error('Failed to load patient data:', err);
+                this.showSuccessMessage('❌ Failed to load patient data.');
             });
 
         document.getElementById("cancelEditPatient").onclick = () =>
@@ -1210,7 +1293,7 @@ class AyurSutraApp {
             totalSessions: 10,
             therapies: [],
             nextAppointment: new Date(Date.now() + 86400000).toISOString(),
-            email: `${formData.get("name").toLowerCase().replace(/\s/g, ".")}@ayursutra.com`,
+            email: `${formData.get("name").toLowerCase().replace(/\s/g, ".")}`,
             phone: "+91 9876543XXX",
         };
 
