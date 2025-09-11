@@ -2,7 +2,7 @@
 
 // ---- API Helpers ----
 async function apiGet(path) {
-    const res = await fetch(`http://localhost:5000/api/${path}`);
+    const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`);
     if (!res.ok) {
         throw new Error(`API error: ${res.statusText}`);
     }
@@ -10,7 +10,7 @@ async function apiGet(path) {
 }
 
 async function apiPost(path, data) {
-    const res = await fetch(`http://localhost:5000/api/${path}`, {
+    const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -22,7 +22,7 @@ async function apiPost(path, data) {
 }
 
 async function apiPut(path, data) {
-    const res = await fetch(`http://localhost:5000/api/${path}`, {
+    const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -34,7 +34,7 @@ async function apiPut(path, data) {
 }
 
 async function apiDelete(path) {
-    const res = await fetch(`http://localhost:5000/api/${path}`, {
+    const res = await fetch(`https://ayur-backend-1.onrender.com/api/${path}`, {
         method: "DELETE",
     });
     if (!res.ok) {
@@ -42,7 +42,6 @@ async function apiDelete(path) {
     }
     return res.json();
 }
-
 class AyurSutraApp {
     constructor() {
         this.currentUser = null;
