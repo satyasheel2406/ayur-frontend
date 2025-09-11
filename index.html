@@ -33,18 +33,13 @@
                 </div>
                 
                 <div class="role-card" data-role="practitioner">
-                    <div class="role-icon">👨‍⚕️</div>
+                    <div class="role-icon">👨‍⚕</div>
                     <h2>Practitioner</h2> 
                     <p>Manage patients, schedule therapies, and track treatment outcomes</p>
                     <button type="button" class="btn btn--primary">Continue as Practitioner</button>
                 </div>
                 
-                <div class="role-card" data-role="admin">
-                    <div class="role-icon">👨‍💼</div>
-                    <h2>Administrator</h2>
-                    <p>System overview, user management, analytics, and reports</p>
-                    <button type="button" class="btn btn--primary">Continue as Admin</button>
-                </div>
+                
             </div>
         </div>
     </div>
@@ -96,11 +91,11 @@
                     <span class="menu-text">Analytics</span>
                 </div>
                 <div class="menu-item" data-view="therapies">
-                    <span class="menu-icon">💆‍♀️</span>
+                    <span class="menu-icon">💆‍♀</span>
                     <span class="menu-text">Therapy Management</span>
                 </div>
                 <div class="menu-item" data-view="settings">
-                    <span class="menu-icon">⚙️</span>
+                    <span class="menu-icon">⚙</span>
                     <span class="menu-text">Settings</span>
                 </div>
             </div>
@@ -130,7 +125,7 @@
                             </div>
                         </div>
                         <div class="stat-card">
-                            <div class="stat-icon">💆‍♀️</div>
+                            <div class="stat-icon">💆‍♀</div>
                             <div class="stat-content">
                                 <div class="stat-number" id="activeTherapies">0</div>
                                 <div class="stat-label">Active Therapies</div>
@@ -152,17 +147,23 @@
                         </div>
                         <div class="card__body">
                             <div id="upcomingAppointments" class="appointment-list">
-                                </div>
+                            </div>
                         </div>
                     </div>
-
+                    
                     <div class="card">
                         <div class="card__header">
-                            <h2>Therapy Progress Overview</h2>
+                            <h2>Ayur Chatbot Assistant</h2>
                         </div>
                         <div class="card__body">
-                            <div class="chart-container" style="position: relative; height: 300px;">
-                                <canvas id="progressChart"></canvas>
+                            <div class="chatbot-container">
+                                <div id="chatbotMessages" class="chatbot-messages">
+                                    <div class="message bot-message">Hello! How can I assist you with patient data or therapy information today?</div>
+                                </div>
+                                <form id="chatbotForm" class="chatbot-input">
+                                    <input type="text" id="chatbotInput" placeholder="Ask a question..." autocomplete="off">
+                                    <button type="submit">Send</button>
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -223,7 +224,7 @@
                     </div>
 
                     <div id="patientsList" class="patients-grid">
-                        </div>
+                    </div>
                 </div>
             </div>
 
@@ -268,24 +269,32 @@
                             </div>
                             <div class="card__body">
                                 <div id="aiSuggestions" class="ai-suggestions">
-                                    <p class="text-muted">Select patient and therapy to see AI recommendations</p>
+                                    <div id="aiSuggestionContent">
+                                        <p class="text-muted text-center">Select patient and therapy to see AI recommendations</p>
+                                    </div>
+                                    <div class="modal-actions hidden" id="aiConfirmActions">
+                                        <button type="button" class="btn btn--primary" id="confirmScheduleBtn">Schedule</button>
+                                        <button type="button" class="btn btn--outline" id="cancelScheduleBtn">Cancel</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
 
                     <div class="schedule-main">
-                        <div class="calendar-header">
-                            <button type="button" class="btn btn--outline" id="prevWeek">← Previous</button>
-                            <h2 id="currentWeek">September 9-15, 2025</h2>
-                            <button type="button" class="btn btn--outline" id="nextWeek">Next →</button>
-                        </div>
-                        <div id="scheduleCalendar" class="schedule-calendar">
+                        <div class="card">
+                            <div class="card__header">
+                                <h2>Scheduled Appointments</h2>
                             </div>
+                            <div class="card__body">
+                                <div id="scheduledAppointmentsList" class="appointment-list">
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-
+            
             <div id="analyticsView" class="view hidden">
                 <div class="view-header">
                     <h1>Analytics & Reports</h1>
@@ -368,7 +377,9 @@
             <div id="notificationsView" class="view hidden">
                 <div class="view-header">
                     <h1>Notification Center</h1>
-                    <p>Manage automated alerts and communication preferences</p>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn--primary" id="addNotificationBtn">+ Add Alert</button>
+                    </div>
                 </div>
 
                 <div class="notifications-container">
@@ -400,9 +411,9 @@
                                         <label class="form-label" for="customAlertRecipient">Recipient</label>
                                         <select class="form-control" id="customAlertRecipient" required>
                                             <option value="">Select an active patient</option>
-                                            </select>
+                                        </select>
                                     </div>
-                                    <div class="form-group hidden" id="recipientEmailGroup">
+                                    <div class="form-group">
                                         <label class="form-label" for="customAlertEmail">Patient's Email</label>
                                         <input type="email" id="customAlertEmail" class="form-control" placeholder="Enter patient's email" required>
                                     </div>
@@ -414,11 +425,11 @@
                                 </form>
                             </div>
                         </div>
-                        </div>
+                    </div>
 
                     <div class="notifications-main">
                         <div id="notificationsList" class="notifications-list">
-                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -426,11 +437,13 @@
             <div id="therapiesView" class="view hidden">
                 <div class="view-header">
                     <h1>Therapy Management</h1>
-                    <p>Manage Panchakarma therapy protocols and procedures</p>
+                    <div class="view-actions">
+                        <button type="button" class="btn btn--primary" id="addTherapyBtn">+ Add New Therapy</button>
+                    </div>
                 </div>
 
                 <div id="therapiesList" class="therapies-grid">
-                    </div>
+                </div>
             </div>
 
             <div id="settingsView" class="view hidden">
@@ -517,37 +530,13 @@
             </div>
         </div>
     </div>
-
+    
     <div id="notificationPanel" class="notification-panel hidden">
         <div class="notification-header">
             <h3>Recent Notifications</h3>
             <button type="button" class="panel-close">&times;</button>
         </div>
-        <div class="notification-content">
-            <div class="notification-item">
-                <div class="notification-icon">📅</div>
-                <div class="notification-text">
-                    <strong>Appointment Reminder</strong>
-                    <p>Rajesh Kumar - Abhyanga therapy at 10:00 AM tomorrow</p>
-                    <span class="notification-time">2 hours ago</span>
-                </div>
-            </div>
-            <div class="notification-item">
-                <div class="notification-icon">🎉</div>
-                <div class="notification-text">
-                    <strong>Progress Milestone</strong>
-                    <p>Priya Sharma completed 50% of therapy program</p>
-                    <span class="notification-time">4 hours ago</span>
-                </div>
-            </div>
-            <div class="notification-item">
-                <div class="notification-icon">⚠️</div>
-                <div class="notification-text">
-                    <strong>System Alert</strong>
-                    <p>Room 3 maintenance scheduled for tomorrow</p>
-                    <span class="notification-time">6 hours ago</span>
-                </div>
-            </div>
+        <div class="notification-content" id="notificationContent">
         </div>
         <div class="notification-footer">
             <button type="button" class="btn btn--outline btn--sm">View All Notifications</button>
@@ -572,82 +561,137 @@
     
     <div id="editPatientModal" class="modal hidden">
         <div class="modal-content">
-            <h2>Edit Patient</h2>
-            <form id="editPatientForm">
-                <input type="hidden" name="id" />
-                <label for="editPatientName">Name</label>
-                <input type="text" id="editPatientName" name="name" placeholder="Name" required />
-                <label for="editPatientAge">Age</label>
-                <input type="number" id="editPatientAge" name="age" placeholder="Age" required />
-                <label for="editPatientCondition">Condition</label>
-                <input type="text" id="editPatientCondition" name="condition" placeholder="Condition" required />
-                <label for="editPatientDosha">Dosha</label>
-                <input type="text" id="editPatientDosha" name="dosha" placeholder="Dosha" required />
-                <button type="submit" class="btn btn--primary">Save</button>
-                <button type="button" id="cancelEditPatient" class="btn btn--outline">Cancel</button>
-            </form>
+            <div class="modal-header">
+                <h2>Edit Patient</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editPatientForm">
+                    <input type="hidden" name="id" />
+                    <div class="form-group">
+                        <label class="form-label" for="editPatientName">Name</label>
+                        <input type="text" id="editPatientName" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editPatientAge">Age</label>
+                        <input type="number" id="editPatientAge" name="age" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editPatientCondition">Condition</label>
+                        <input type="text" id="editPatientCondition" name="condition" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editPatientDosha">Dosha</label>
+                        <input type="text" id="editPatientDosha" name="dosha" required />
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" class="btn btn--outline" id="cancelEditPatient">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
     <div id="addTherapyModal" class="modal hidden">
         <div class="modal-content">
-            <h2>Add Therapy</h2>
-            <form id="addTherapyForm">
-                <label for="addTherapyName">Name</label>
-                <input type="text" id="addTherapyName" name="name" placeholder="Name" required />
-                <label for="addTherapyType">Type</label>
-                <input type="text" id="addTherapyType" name="type" placeholder="Type" required />
-                <label for="addTherapyDuration">Duration (mins)</label>
-                <input type="number" id="addTherapyDuration" name="duration" placeholder="Duration (mins)" required />
-                <label for="addTherapyDescription">Description</label>
-                <textarea id="addTherapyDescription" name="description" placeholder="Description"></textarea>
-                <button type="submit" class="btn btn--primary">Add</button>
-                <button type="button" id="cancelAddTherapy" class="btn btn--outline">Cancel</button>
-            </form>
+            <div class="modal-header">
+                <h2>Add Therapy</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addTherapyForm">
+                    <div class="form-group">
+                        <label class="form-label" for="addTherapyName">Name</label>
+                        <input type="text" id="addTherapyName" name="name" placeholder="Name" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addTherapyDuration">Duration (days)</label>
+                        <input type="number" id="addTherapyDuration" name="duration" placeholder="Duration (days)" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="addTherapyDescription">Description</label>
+                        <textarea id="addTherapyDescription" name="description" placeholder="Description"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancelAddTherapy" class="btn btn--outline">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Add</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
     <div id="editTherapyModal" class="modal hidden">
         <div class="modal-content">
-            <h2>Edit Therapy</h2>
-            <form id="editTherapyForm">
-                <input type="hidden" name="id" />
-                <label for="editTherapyName">Name</label>
-                <input type="text" id="editTherapyName" name="name" required />
-                <label for="editTherapyType">Type</label>
-                <input type="text" id="editTherapyType" name="type" required />
-                <label for="editTherapyDuration">Duration (mins)</label>
-                <input type="number" id="editTherapyDuration" name="duration" required />
-                <label for="editTherapyDescription">Description</label>
-                <textarea id="editTherapyDescription" name="description"></textarea>
-                <button type="submit" class="btn btn--primary">Save</button>
-                <button type="button" id="cancelEditTherapy" class="btn btn--outline">Cancel</button>
-            </form>
+            <div class="modal-header">
+                <h2>Edit Therapy</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editTherapyForm">
+                    <input type="hidden" name="id" />
+                    <div class="form-group">
+                        <label class="form-label" for="editTherapyName">Name</label>
+                        <input type="text" id="editTherapyName" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editTherapyDuration">Duration (days)</label>
+                        <input type="number" id="editTherapyDuration" name="duration" required />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="editTherapyDescription">Description</label>
+                        <textarea id="editTherapyDescription" name="description"></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancelEditTherapy" class="btn btn--outline">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
     <div id="addNotificationModal" class="modal hidden">
         <div class="modal-content">
-            <h2>Add Notification</h2>
-            <form id="addNotificationForm">
-                <label for="addNotificationMessage">Message</label>
-                <textarea id="addNotificationMessage" name="message" placeholder="Message" required></textarea>
-                <button type="submit" class="btn btn--primary">Add</button>
-                <button type="button" id="cancelAddNotification" class="btn btn--outline">Cancel</button>
-            </form>
+            <div class="modal-header">
+                <h2>Add Notification</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addNotificationForm">
+                    <div class="form-group">
+                        <label class="form-label" for="addNotificationMessage">Message</label>
+                        <textarea id="addNotificationMessage" name="message" placeholder="Message" required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancelAddNotification" class="btn btn--outline">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Add</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
     <div id="editNotificationModal" class="modal hidden">
         <div class="modal-content">
-            <h2>Edit Notification</h2>
-            <form id="editNotificationForm">
-                <input type="hidden" name="id" />
-                <label for="editNotificationMessage">Message</label>
-                <textarea id="editNotificationMessage" name="message" required></textarea>
-                <button type="submit" class="btn btn--primary">Save</button>
-                <button type="button" id="cancelEditNotification" class="btn btn--outline">Cancel</button>
-            </form>
+            <div class="modal-header">
+                <h2>Edit Notification</h2>
+                <button type="button" class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editNotificationForm">
+                    <input type="hidden" name="id" />
+                    <div class="form-group">
+                        <label class="form-label" for="editNotificationMessage">Message</label>
+                        <textarea id="editNotificationMessage" name="message" required></textarea>
+                    </div>
+                    <div class="modal-actions">
+                        <button type="button" id="cancelEditNotification" class="btn btn--outline">Cancel</button>
+                        <button type="submit" class="btn btn--primary">Save</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 
